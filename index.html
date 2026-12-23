@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 春节海南环岛自驾手账</title>
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --card: #ffffff;
+      --text: #2c2a29;
+      --muted: #6e6a66;
+      --primary: #0f766e;
+      --primary-soft: #e6f4f1;
+      --accent: #d95d39;
+      --accent-soft: #fdf0ec;
+      --gold: #b45309;
+      --gold-soft: #fef3c7;
+      --border: #ebe5dc;
+      --shadow: 0 4px 16px rgba(44, 42, 41, 0.05);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 64px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Hero Header */
+    .hero {
+      background: linear-gradient(135deg, #0d5c56 0%, #148078 55%, #1e9c8c 100%);
+      color: #fff;
+      padding: 40px 20px 32px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(6px);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      letter-spacing: 0.5px;
+    }
+
+    .hero p {
+      font-size: 15px;
+      opacity: 0.92;
+      max-width: 600px;
+      margin: 0 auto 22px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .stat-box {
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 12px 8px;
+    }
+
+    .stat-num {
+      font-size: 18px;
+      font-weight: 700;
+      display: block;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      opacity: 0.85;
+    }
+
+    /* Sticky Nav */
+    .nav-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 247, 242, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+
+    .nav-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn.active,
+    .nav-btn:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 24px 16px 0;
+    }
+
+    .section {
+      display: none;
+    }
+
+    .section.active {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Phase Filter */
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .filter-pill {
+      border: none;
+      background: #efeae2;
+      color: var(--muted);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+
+    .filter-pill.active {
+      background: var(--text);
+      color: #fff;
+    }
+
+    /* Day Card */
+    .day-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    .day-card.highlight-cny {
+      border-left: 5px solid var(--accent);
+      background: linear-gradient(to right, #fffaf8, #ffffff 35%);
+    }
+
+    .day-card.highlight-ferry {
+      border-left: 5px solid var(--primary);
+    }
+
+    .day-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .date-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .day-num {
+      background: var(--primary);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .day-card.highlight-cny .day-num {
+      background: var(--accent);
+    }
+
+    .date-text {
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .lunar-tag {
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--gold-soft);
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .lunar-tag.festival {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .route-meta {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .meta-pill {
+      font-size: 13px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: #f5f2ec;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .meta-pill.stay-home {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .meta-pill.drive {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 500;
+    }
+
+    .day-route-title {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .day-points {
+      list-style: none;
+      font-size: 14px;
+      color: #44403c;
+    }
+
+    .day-points li {
+      position: relative;
+      padding-left: 16px;
+      margin-bottom: 6px;
+    }
+
+    .day-points li::before {
+      content: "•";
+      color: var(--primary);
+      font-weight: bold;
+      position: absolute;
+      left: 0;
+    }
+
+    .tip-box {
+      margin-top: 12px;
+      padding: 10px 14px;
+      background: #faf7f2;
+      border-radius: 10px;
+      font-size: 13px;
+      color: var(--muted);
+      border-left: 3px solid #d6cec2;
+    }
+
+    .tip-box strong {
+      color: var(--text);
+    }
+
+    /* Info Cards (Ferry & Alerts) */
+    .info-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .info-card h2 {
+      font-size: 18px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--primary);
+    }
+
+    .info-card.warn h2 {
+      color: var(--accent);
+    }
+
+    .ferry-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .ferry-box {
+      background: var(--primary-soft);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .ferry-box h3 {
+      font-size: 15px;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .ferry-box p {
+      font-size: 13.5px;
+      color: #2c2a29;
+      margin-bottom: 4px;
+    }
+
+    .info-list {
+      padding-left: 18px;
+      font-size: 14px;
+      color: #44403c;
+    }
+
+    .info-list li {
+      margin-bottom: 8px;
+    }
+
+    /* Checklist */
+    .progress-wrap {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .reset-btn {
+      border: none;
+      background: none;
+      color: var(--muted);
+      font-size: 12px;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .progress-bar-bg {
+      height: 8px;
+      background: #efeae2;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width 0.25s ease;
+    }
+
+    .check-group {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .check-group h3 {
+      font-size: 16px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .tag-urgent {
+      font-size: 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .tag-normal {
+      font-size: 12px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid #f4f0ea;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .check-item:last-child {
+      border-bottom: none;
+    }
+
+    .check-item input[type="checkbox"] {
+      margin-top: 4px;
+      width: 17px;
+      height: 17px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .check-item.done span {
+      text-decoration: line-through;
+      color: #a39e98;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 36px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 640px) {
+      .hero h1 { font-size: 23px; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .ferry-grid { grid-template-columns: 1fr; }
+      .day-card { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="hero-badge">2027 农历丁未年 · 家庭自驾手账</div>
+    <h1>海南环岛春节自驾行程</h1>
+    <p>东莞松山湖出发 → 湛江中转 → 东线（海口·万宁·陵水）→ 三亚自家过年 → 西线（东方·儋州）→ 错峰返程</p>
+    <div class="stats-grid">
+      <div class="stat-box">
+        <span class="stat-num">19 天</span>
+        <span class="stat-label">1/30 — 2/17</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-num">9 晚</span>
+        <span class="stat-label">三亚自己家过年</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-num">≤ 4.5h</span>
+        <span class="stat-label">单日车程不赶路</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-num">2/16 出岛</span>
+        <span class="stat-label">避开初六—初八高峰</span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-bar">
+    <div class="nav-inner">
+      <button class="nav-btn active" onclick="switchTab('itinerary', this)">📅 逐日行程</button>
+      <button class="nav-btn" onclick="switchTab('ferry', this)">🚢 轮渡与避堵</button>
+      <button class="nav-btn" onclick="switchTab('checklist', this)">✅ 准备清单</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- TAB 1: 逐日行程 -->
+    <section id="tab-itinerary" class="section active">
+      <div class="filter-bar">
+        <button class="filter-pill active" onclick="filterPhase('all', this)">全部行程 (19天)</button>
+        <button class="filter-pill" onclick="filterPhase('east', this)">去程东线 (1/29–2/2)</button>
+        <button class="filter-pill" onclick="filterPhase('sanya', this)">三亚过年 (2/3–2/11)</button>
+        <button class="filter-pill" onclick="filterPhase('west', this)">返程西线 (2/12–2/17)</button>
+      </div>
+
+      <!-- D0 -->
+      <article class="day-card" data-phase="east">
+        <div class="day-header">
+          <div class="date-group">
+            <span class="day-num">接机日</span>
+            <span class="date-text">1月29日 · 周五</span>
+            <span class="lunar-tag">腊月廿二</span>
+          </div>
+        </div>
+        <div class="day-route-title">深圳宝安机场接机 → 回东莞松山湖</div>
+        <div class="route-meta">
+          <span class="meta-pill drive">🚗 车程约 1 小时</span>
+          <span class="meta-pill">🏠 住：松山湖家里</span>
+        </div>
+        <ul class="day-points">
+          <li><strong>19:00</strong> 爸妈乘坐南航航班抵达深圳，接上直接回松山湖休整。</li>
+          <li>提前把大件行李装车，单独准备一个<strong>“湛江过夜包”</strong>（仅放1套换洗衣物+洗漱品），明天住湛江不用搬大箱子。</li>
+        </ul>
+      </article>
+
+      <!-- D1 -->
+      <article class="day-card" data-phase="east">
+        <div class="day-header">
+          <div class="date-group">
+            <span class="day-num">DAY 1</span>
+            <span class="date-text">1月30日 · 周六</span>
+            <span class="lunar-tag festival">小年 · 腊月廿三</span>
+          </div>
+        </div>
+        <div class="day-route-title">东莞松山湖 → 湛江市区</div>
+        <div class="route-meta">
+          <span class="meta-pill drive">🚗 约 4.5 小时（420km）</span>
+          <span class="meta-pill">🏨 住：湛江赤坎区/金沙湾（1晚）</span>
+        </div>
+        <ul class="day-points">
+          <li><strong>09:30 出发</strong>：让爸妈睡到自然醒再走，化解前一晚坐飞机的疲惫。</li>
+          <li><strong>15:00 抵达湛江</strong>：办理入住后稍作休息，傍晚逛金沙湾观海长廊吹海风。</li>
+          <li><strong>小年夜饭</strong>：品尝正宗湛江白切鸡、炭烤生蚝、沙虫粥，轻松开启假期。</li>
+        </ul>
+      </article>
+
+      <!-- D2 -->
+      <article class="day-card highlight-ferry" data-phase="east">
+        <div class="day-header">
+          <div class="date-group">
+            <span class="day-num">DAY 2</span>
+            <span class="date-text">1月31日 · 周日</span>
+            <span class="lunar-tag">腊月廿四</span>
+          </div>
+        </div>
+        <div class="day-route-title">湛江 → 徐闻港 → 轮渡过海 → 海口</div>
+        <div class="route-meta">
+          <span class="meta-pill drive">🚗 车程 2h + 🚢 船程 1.5h</span>
+          <span class="meta-pill">🏨 住：海口龙华区/国贸（1晚）</span>
+        </div>
+        <ul class="day-points">
+          <li><strong>07:30 出发</strong>：开往徐闻港，<strong>进港前务必在广东境内把油箱加满</strong>（海南油价贵约1元/升）。</li>
+          <li><strong>10:00–11:00 班次</strong>：提前约2小时到港安检登船，当天进岛车流极少，丝滑过海。</li>
+          <li><strong>下午海口慢游</strong>：逛骑楼老街拍全家福，带爸妈喝一顿地道海南“老爸茶”、吃清补凉。</li>
+        </ul>
+      </article>
+
+      <!-- D3 -->
+      <article class="day-card" data-phase="east">
+        <div class="day-header">
+          <div class="date-group">
+            <span class="day-num">DAY 3</span>
+            <span class="date-text">2月1日 · 周一</span>
+            <span class="lunar-tag">腊月廿五</span>
+          </div>
+        </div>
+        <div class="day-route-title">海口 → 万宁（走东线高速）</div>
+        <div class="route-meta">
+          <span class="meta-pill drive">🚗 约 2.5 小时</span>
+          <span class="meta-pill">🏨 住：万宁神州半岛/兴隆（连住2晚）</span>
+        </div>
+        <ul class="day-points">
+          <li><strong>上午出发</strong>：一路向南进入海南东线，气候明显变暖。</li>
+          <li><strong>下午游玩</strong>：逛兴隆热带植物园（步道平缓、绿树成荫，长辈很喜欢），品尝兴隆咖啡和可可。</li>
+          <li><strong>晚上体验</strong>：吃南洋风味（印尼糕点、咖喱鱼丸），在兴隆泡天然温泉解乏。</li>
+        </ul>
+      </article>
+
+      <!-- D4 -->
+      <article class="day-card" data-phase="east">
+        <div class="day-header">
+          <div class="date-group">
+            <span class="day-num">DAY 4</span>
+            <span class="date-text">2月2日 · 周二</span>
+            <span class="lunar-tag">腊月廿六</span>
+          </div>
+        </div>
+        <div class="day-route-title">万宁深度慢游（神州半岛 / 日月湾）</div>
+        <div class="route-meta">
+          <span class="meta-pill drive">🚗 岛内短途</span>
+          <span class="meta-pill">🏨 住：万宁（连住，不搬行李）</span>
+        </div>
+        <ul class="day-points">
+          <li>沿着最美沿海公路慢开，打卡神州半岛灯塔和日月湾椰林公路，在车里看冲浪和海景，完全不费腿。</li>
+          <li>下午在沙滩喝椰子吹海风，节奏完全放慢。</li>
+        </ul>
+      </article>
+
+      <!-- D5 -->
+      <article class="day-card highlight-cny" data-phase="sanya">
+        <div class="day-header">
+          <div class="date-group">
+            <span class="day-num">DAY 5</span>
+            <span class="date-text">2月3日 · 周三</span>
+            <span class="lunar-tag">腊月廿七</span>
+          </div>
+        </div>
+        <div class="day-route-title">万宁 → 陵水清水湾 → 抵达三亚自己家</div>
+        <div class="route-meta">
+          <span class="meta-pill drive">🚗 共约 2 小时</span>
+          <span class="meta-pill stay-home">🏡 住：三亚自己家（连住9晚）</span>
+        </div>
+        <ul class="day-points">
+          <li><strong>上午顺游</strong>：停靠陵水清水湾，逛逛“会唱歌的细沙滩”，人少水清。</li>
+          <li><strong>下午到家安顿</strong>：全屋开窗通风、空调开除湿模式跑1–2小时，所有水龙头/马桶放水冲一遍，铺上自带的干净床品。</li>
+        </ul>
+      </article>
+
+      <!-- D6 -->
+      <article class="day-card" data-phase="sanya">
+        <div class="day-header">
+          <div class="date-group">
+            <span class="day-num">DAY 6</span>
+            <span class="date-text">2月4日 · 周四</span>
+            <span class="lunar-tag">腊月廿八</span>
+          </div>
+        </div>
+        <div class="day-route-title">三亚 · 年货大采购 + 轻松适应</div>
+        <div class="route-meta">
+          <span class="meta-pill drive">🚗 市区短途</span>
+          <span class="meta-pill stay-home">🏡 住：三亚自己家</span>
+        </div>
+        <ul class="day-points">
+          <li><strong>上午采买</strong>：去大型商超或鸿港新贸城集中买齐干货、调料、米油、饮品、热带水果和耐放蔬菜。</li>
+          <li><strong>下午休整</strong>：在家归置年货，傍晚去家附近海边散步看日落。</li>
+        </ul>
+      </article>
+
+      <!-- D7 -->
+      <article class="day-card highlight-cny" data-phase="sanya">
+        <div class="day-header">
+          <div class="date-group">
+            <span class="day-num">DAY 7</span>
+            <span class="date-text">2月5日 · 周五</span>
+            <span class="lunar-tag festival">除夕 · 腊月廿九</span>
+          </div>
+        </div>
+        <div class="day-route-title">三亚 · 在家过除夕</div>
+        <div class="route-meta">
+          <span class="meta-pill drive">🚗 上午买菜，下午不开车</span>
+          <span class="meta-pill stay-home">🏡 住：三亚自己家</span>
+        </div>
+        <ul class="day-points">
+          <li><strong>08:30–10:30</strong> 早起去市场买鲜活海鲜和肉类（三亚菜市场除夕下午14:00后陆续收摊）。</li>
+          <li><strong>下午至晚上</strong>：全家人一起准备丰盛的海南海鲜年夜饭、看春晚，温暖松弛地跨年。</li>
+        </ul>
+      </article>
+
+      <!-- D8 -->
+      <article class="day-card highlight-cny" data-phase="sanya">
+        <div class="day-header">
+          <div class="date-group">
+            <span class="day-num">DAY 8</span>
+            <span class="date-text">2月6日 · 周六</span>
+            <span class="lunar-tag festival">大年初一</span>
+          </div>
+        </div>
+        <div class="day-route-title">三亚 · 新春躺平日</div>
+        <div class="route-meta">
+          <span class="meta-pill drive">🚗 周边漫步</span>
+          <span class="meta-pill stay-home">🏡 住：三亚自己家</span>
+        </div>
+        <ul class="day-points">
+          <li>避开初一南山寺最拥挤的人流，睡到自然醒，给亲友拜年。</li>
+          <li>下午去大东海或家附近沙滩晒太阳、喝茶、吃热带水果。</li>
+        </ul>
+      </article>
+
+      <!-- D9 -->
+      <article class="day-card" data-phase="sanya">
+        <div class="day-header">
+          <div class="date-group">
+            <span class="day-num">DAY 9</span>
+            <span class="date-text">2月7日 · 周日</span>
+            <span class="lunar-tag">大年初二</span>
+          </div>
+        </div>
+        <div class="day-route-title">三亚 · 南山文化旅游区新春祈福</div>
+        <div class="route-meta">
+          <span class="meta-pill drive">🚗 市区往返约 1.5h</span>
+          <span class="meta-pill stay-home">🏡 住：三亚自己家</span>
+        </div>
+        <ul class="day-points">
+          <li><strong>08:00 前入园</strong>：错峰参拜108米海上观音，人流比初一少很多。</li>
+          <li><strong>省力贴士</strong>：景区很大，<strong>一定要买景区游览车票</strong>，保护爸妈体力；下午回家午休。</li>
+        </ul>
+      </article>
+
+      <!-- D10 -->
+      <article class="day-card" data-phase="sanya">
+        <div class="day-header">
+          <div class="date-group">
+            <span class="day-num">DAY 10</span>
+            <span class="date-text">2月8日 · 周一</span>
+            <span class="lunar-tag">大年初三</span>
+          </div>
+        </div>
+        <div class="day-route-title">三亚 · 亚龙湾看海 + 鹿回头日落</div>
+        <div class="route-meta">
+          <span class="meta-pill drive">🚗 市内短途</span>
+          <span class="meta-pill stay-home">🏡 住：三亚自己家</span>
+        </div>
+        <ul class="day-points">
+          <li>白天去亚龙湾公共海滩散步，感受三亚最清澈的海水与细沙。</li>
+          <li><strong>17:00</strong> 去鹿回头风景区，坐观光车直达山顶俯瞰三亚湾日落与城市夜景，不用爬山。</li>
+        </ul>
+      </article>
+
+      <!-- D11 -->
+      <article class="day-card" data-phase="sanya">
+        <div class="day-header">
+          <div class="date-group">
+            <span class="day-num">DAY 11</span>
+            <span class="date-text">2月9日 · 周二</span>
+            <span class="lunar-tag">大年初四</span>
+          </div>
+        </div>
+        <div class="day-route-title">三亚 · 海棠湾免税城 / 自由采购</div>
+        <div class="route-meta">
+          <span class="meta-pill drive">🚗 约 1 小时</span>
+          <span class="meta-pill stay-home">🏡 住：三亚自己家</span>
+        </div>
+        <ul class="day-points">
+          <li>逛三亚国际免税城（每人每年10万离岛免税额度），给爸妈挑点礼物。</li>
+          <li><strong>提货建议</strong>：选择“邮寄送达”最省事，不占后备箱空间。</li>
+        </ul>
+      </article>
+
+      <!-- D12-D13 -->
+      <article class="day-card" data-phase="sanya">
+        <div class="day-header">
+          <div class="date-group">
+            <span class="day-num">DAY 12–13</span>
+            <span class="date-text">2月10日–11日 · 周三至周四</span>
+            <span class="lunar-tag">初五 — 初六</span>
+          </div>
+        </div>
+        <div class="day-route-title">三亚 · 本地人慢生活 + 避峰休整</div>
+        <div class="route-meta">
+          <span class="meta-pill drive">🚗 自由安排</span>
+          <span class="meta-pill stay-home">🏡 住：三亚自己家</span>
+        </div>
+        <ul class="day-points">
+          <li>初六是全岛出岛大堵车第一天，我们稳坐家中：吃椰子鸡、糟粕醋火锅，或在小区周边喝茶晒太阳。</li>
+          <li><strong>2月11日晚</strong>：整理西线环岛行李，关闭家中非必要水电燃气，做好退房离家检查。</li>
+        </ul>
+      </article>
+
+      <!-- D14 -->
+      <article class="day-card" data-phase="west">
+        <div class="day-header">
+          <div class="date-group">
+            <span class="day-num">DAY 14</span>
+            <span class="date-text">2月12日 · 周五</span>
+            <span class="lunar-tag">大年初七</span>
+          </div>
+        </div>
+        <div class="day-route-title">三亚 → 乐东莺歌海 → 东方</div>
+        <div class="route-meta">
+          <span class="meta-pill drive">🚗 约 3 小时</span>
+          <span class="meta-pill">🏨 住：东方市区/八所镇（1晚）</span>
+        </div>
+        <ul class="day-points">
+          <li><strong>反向错峰</strong>：别人扎堆在海口排队出岛，我们悠闲拐进人少的西线。</li>
+          <li>顺路打卡乐东<strong>莺歌海盐场</strong>看盐田倒影；傍晚去东方<strong>鱼鳞洲</strong>看礁石、灯塔、风车与绝美海上日落。</li>
+          <li>晚餐必尝当地特色：东方烤乳猪 / 四更烤乳猪。</li>
+        </ul>
+      </article>
+
+      <!-- D15 -->
+      <article class="day-card" data-phase="west">
+        <div class="day-header">
+          <div class="date-group">
+            <span class="day-num">DAY 15</span>
+            <span class="date-text">2月13日 · 周六</span>
+            <span class="lunar-tag">大年初八</span>
+          </div>
+        </div>
+        <div class="day-route-title">东方 → 儋州（千年古盐田 / 海花岛）</div>
+        <div class="route-meta">
+          <span class="meta-pill drive">🚗 约 2.5 小时</span>
+          <span class="meta-pill">🏨 住：儋州海花岛（连住2晚）</span>
+        </div>
+        <ul class="day-points">
+          <li>上午轻松北上，下午参观洋浦<strong>千年古盐田</strong>，品尝地道盐焗鸡。</li>
+          <li>晚上入住海花岛，逛欧式风情街、看夜景灯光秀，配套成熟散步极佳。</li>
+        </ul>
+      </article>
+
+      <!-- D16 -->
+      <article class="day-card" data-phase="west">
+        <div class="day-header">
+          <div class="date-group">
+            <span class="day-num">DAY 16</span>
+            <span class="date-text">2月14日 · 周日</span>
+            <span class="lunar-tag">大年初九 · 全国返工日</span>
+          </div>
+        </div>
+        <div class="day-route-title">儋州慢游（峨蔓火山海岸 / 龙门激浪）</div>
+        <div class="route-meta">
+          <span class="meta-pill drive">🚗 市内短途</span>
+          <span class="meta-pill">🏨 住：儋州海花岛（连住）</span>
+        </div>
+        <ul class="day-points">
+          <li>沿儋州环岛旅游公路开往峨蔓火山海岸，打卡<strong>龙门激浪</strong>（黑色火山礁石+碧海+白色风车，很有大洋路感觉）。</li>
+          <li>下午在海花岛慢节奏喝咖啡、泡酒店休息。</li>
+        </ul>
+      </article>
+
+      <!-- D17 -->
+      <article class="day-card" data-phase="west">
+        <div class="day-header">
+          <div class="date-group">
+            <span class="day-num">DAY 17</span>
+            <span class="date-text">2月15日 · 周一</span>
+            <span class="lunar-tag">大年初十</span>
+          </div>
+        </div>
+        <div class="day-route-title">儋州 → 海口西海岸</div>
+        <div class="route-meta">
+          <span class="meta-pill drive">🚗 约 2 小时</span>
+          <span class="meta-pill">🏨 住：海口秀英区/西海岸（1晚）</span>
+        </div>
+        <ul class="day-points">
+          <li>出岛高峰已彻底结束！中午抵达海口，住新海港附近（次日去码头仅需15–20分钟）。</li>
+          <li>下午采购海南特产（椰子粉、胡椒、兴隆咖啡等），晚上吃顿海口海鲜大餐。</li>
+        </ul>
+      </article>
+
+      <!-- D18 -->
+      <article class="day-card highlight-ferry" data-phase="west">
+        <div class="day-header">
+          <div class="date-group">
+            <span class="day-num">DAY 18</span>
+            <span class="date-text">2月16日 · 周二</span>
+            <span class="lunar-tag">正月十一</span>
+          </div>
+        </div>
+        <div class="day-route-title">海口新海港 → 轮渡出岛 → 湛江</div>
+        <div class="route-meta">
+          <span class="meta-pill drive">🚢 船程 1.5h + 🚗 车程 2h</span>
+          <span class="meta-pill">🏨 住：湛江（1晚，或直开回松山湖）</span>
+        </div>
+        <ul class="day-points">
+          <li><strong>黄金错峰出岛</strong>：订上午 10:00–11:00 班次，港口顺畅几乎不排队。</li>
+          <li>下船后开往湛江住1晚休整；<em>若当天精力充沛，也可直接连开回松山湖（约20:00到家）</em>。</li>
+        </ul>
+      </article>
+
+      <!-- D19 -->
+      <article class="day-card" data-phase="west">
+        <div class="day-header">
+          <div class="date-group">
+            <span class="day-num">DAY 19</span>
+            <span class="date-text">2月17日 · 周三</span>
+            <span class="lunar-tag">正月十二</span>
+          </div>
+        </div>
+        <div class="day-route-title">湛江 → 东莞松山湖（圆满收官）</div>
+        <div class="route-meta">
+          <span class="meta-pill drive">🚗 约 4.5 小时</span>
+          <span class="meta-pill">🏠 回到松山湖温暖的家</span>
+        </div>
+        <ul class="day-points">
+          <li>粤西高速畅通无阻，下午舒舒服服回到松山湖。</li>
+          <li>距离妈妈 <strong>2月22日（正月十七）上班</strong> 还有整整4天缓冲，可以在家从容过完元宵节（2月20日）。</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- TAB 2: 轮渡与避堵 -->
+    <section id="tab-ferry" class="section">
+      <div class="info-card">
+        <h2>🚢 琼州海峡轮渡核心信息</h2>
+        <div class="ferry-grid">
+          <div class="ferry-box">
+            <h3>去程进岛（1月31日）</h3>
+            <p><strong>航线：</strong>徐闻港 → 海口新海港</p>
+            <p><strong>建议班次：</strong>上午 10:00 – 11:00</p>
+            <p><strong>预计放票：</strong>约 1月16日（提前15天）</p>
+            <p><strong>拥堵评估：</strong>🟢 非常顺畅，基本不排队</p>
+          </div>
+          <div class="ferry-box">
+            <h3>返程出岛（2月16日）</h3>
+            <p><strong>航线：</strong>海口新海港 → 徐闻港</p>
+            <p><strong>建议班次：</strong>上午 10:00 – 11:00</p>
+            <p><strong>预计放票：</strong>约 1月中旬–2月初（提前15–30天）</p>
+            <p><strong>拥堵评估：</strong>🟢 高峰已彻底散尽，极度丝滑</p>
+          </div>
+        </div>
+        <ul class="info-list">
+          <li><strong>官方购票渠道：</strong>微信搜索公众号/小程序 <strong>“琼州海峡轮渡管家”</strong> 或 <strong>“新海港”</strong>（全预约制，不买票不让进港，切勿找黄牛）。</li>
+          <li><strong>到港时间红线：</strong>燃油车建议在开航前 <strong>90–180 分钟</strong> 到港安检；太早会被限制进港，太晚会误船。</li>
+          <li><strong>大雾停航避坑：</strong>1–2月琼州海峡凌晨和夜间极易起雾停航，<strong>务必选 10:00–15:00 的白天班次</strong>，通航率最高。</li>
+          <li><strong>油价冷知识：</strong>海南全岛高速免费，但高速费折算在油价里（比广东贵约1元/升）。<strong>进徐闻港前务必在广东加满油！</strong></li>
+          <li><strong>新能源车提醒：</strong>春节新能源车专班一票难求，家里有油车强烈优先开油车。</li>
+        </ul>
+      </div>
+
+      <div class="info-card warn">
+        <h2>⚠️ 春节海南避堵日历（我们已全部避开）</h2>
+        <ul class="info-list">
+          <li><strong>进岛高峰（避开）：</strong>2月3日（腊月廿七）— 2月5日（除夕上午）。我们 1月31日 已提前上岛。</li>
+          <li><strong>出岛地狱级高峰（避开）：</strong>2月11日（初六）— 2月13日（初八）。因为 2月14日（初九）全国调休上班，港口排队可达6–10小时。我们这三天正在三亚休整和西线慢游，2月16日（十一）才出岛。</li>
+          <li><strong>妈妈上班缓冲：</strong>2月17日到家，2月20日元宵节，2月22日（周一）上班，哪怕遇极端大雾停航1天也完全不慌。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- TAB 3: 准备清单 -->
+    <section id="tab-checklist" class="section">
+      <div class="progress-wrap">
+        <div class="progress-top">
+          <span id="progress-text">已完成 0 / 0 项</span>
+          <button class="reset-btn" onclick="resetChecklist()">重置勾选</button>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="check-group">
+        <h3>第一批：现在 / 1月初就办 <span class="tag-urgent">优先处理</span></h3>
+        <label class="check-item"><input type="checkbox" data-id="c1"><span>关注“琼州海峡轮渡管家”与“新海港”，查看2027春运放票公告并定好闹钟</span></label>
+        <label class="check-item"><input type="checkbox" data-id="c2"><span>预订湛江（1/30）、海口（1/31）、万宁（2/1-2）可免费取消的酒店</span></label>
+        <label class="check-item"><input type="checkbox" data-id="c3"><span>预订西线东方（2/12）、儋州海花岛（2/13-14）、海口西海岸（2/15）酒店</span></label>
+      </div>
+
+      <div class="check-group">
+        <h3>第二批：三亚空置房远程准备（1月中下旬） <span class="tag-urgent">住家必看</span></h3>
+        <label class="check-item"><input type="checkbox" data-id="h1"><span>提前预约三亚小区物业/家政，安排 2月1日或2日 上门开窗通风+深度保洁</span></label>
+        <label class="check-item"><input type="checkbox" data-id="h2"><span>线上查询三亚房子的水、电、燃气余额并缴足，确认宽带是否正常</span></label>
+        <label class="check-item"><input type="checkbox" data-id="h3"><span>联系三亚物业确认春节外地车牌停车登记/车位安排</span></label>
+        <label class="check-item"><input type="checkbox" data-id="h4"><span>准备两套干净床单被套放后备箱，防空置房床品返潮</span></label>
+      </div>
+
+      <div class="check-group">
+        <h3>第三批：车辆与证件（出发前1周） <span class="tag-normal">自驾保障</span></h3>
+        <label class="check-item"><input type="checkbox" data-id="v1"><span>检查车辆年检、交强险/商业险电子保单、轮胎胎压与磨损、玻璃水</span></label>
+        <label class="check-item"><input type="checkbox" data-id="v2"><span>确认 ETC 正常，带齐行驶证、驾驶证、全家身份证</span></label>
+        <label class="check-item"><input type="checkbox" data-id="v3"><span>提前抢好 1月31日进岛 + 2月16日出岛 往返轮渡船票</span></label>
+        <label class="check-item"><input type="checkbox" data-id="v4"><span>准备“湛江过夜包”（只放1套换洗衣物），到湛江不用搬大箱子</span></label>
+      </div>
+
+      <div class="check-group">
+        <h3>第四批：爸妈健康与衣物 <span class="tag-normal">贴心细节</span></h3>
+        <label class="check-item"><input type="checkbox" data-id="m1"><span>爸妈常用慢病药（按全程天数+7天冗余量带足，分装随身带一份）</span></label>
+        <label class="check-item"><input type="checkbox" data-id="m2"><span>应急药：晕车药/晕船贴、肠胃药、感冒药、创可贴</span></label>
+        <label class="check-item"><input type="checkbox" data-id="m3"><span>帮爸妈激活电子医保凭证并办好线上“异地就医备案”</span></label>
+        <label class="check-item"><input type="checkbox" data-id="m4"><span>温差衣物：薄羽绒/防风外套（广东/海口/西线早晚凉）+ 短袖凉鞋（三亚白天热）</span></label>
+        <label class="check-item"><input type="checkbox" data-id="m5"><span>防晒霜、遮阳帽、开车和看海用墨镜</span></label>
+      </div>
+    </section>
+
+    <footer>
+      2027 海南环岛自驾手账 · vicyoung.github.io/hainan-trip-2027
+    </footer>
+  </main>
+
+  <script>
+    // Tab switching
+    function switchTab(tabName, btn) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + tabName).classList.add('active');
+      btn.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Phase filtering
+    function filterPhase(phase, btn) {
+      document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.day-card').forEach(card => {
+        if (phase === 'all' || card.dataset.phase === phase) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // Checklist persistence via localStorage
+    const STORAGE_KEY = 'hainan_trip_2027_checklist';
+    const checkboxes = document.querySelectorAll('#tab-checklist input[type="checkbox"]');
+
+    function loadChecklist() {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      checkboxes.forEach(cb => {
+        cb.checked = !!saved[cb.dataset.id];
+        cb.closest('.check-item').classList.toggle('done', cb.checked);
+      });
+      updateProgress();
+    }
+
+    function saveChecklist() {
+      const state = {};
+      checkboxes.forEach(cb => {
+        state[cb.dataset.id] = cb.checked;
+        cb.closest('.check-item').classList.toggle('done', cb.checked);
+      });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const total = checkboxes.length;
+      const done = Array.from(checkboxes).filter(cb => cb.checked).length;
+      document.getElementById('progress-text').textContent = `已完成 ${done} / ${total} 项`;
+      document.getElementById('progress-fill').style.width = total ? `${(done / total) * 100}%` : '0%';
+    }
+
+    function resetChecklist() {
+      if (!confirm('确定要清空所有勾选记录吗？')) return;
+      localStorage.removeItem(STORAGE_KEY);
+      loadChecklist();
+    }
+
+    checkboxes.forEach(cb => cb.addEventListener('change', saveChecklist));
+    loadChecklist();
+  </script>
+</body>
+</html>
